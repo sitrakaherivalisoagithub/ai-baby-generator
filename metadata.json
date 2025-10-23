@@ -1,0 +1,5 @@
+{
+  "name": "AI Baby Generator",
+  "description": "Upload images of two parents, select a gender, and our AI will generate a photorealistic image of what their baby might look like.",
+  "requestFramePermissions": []
+}
