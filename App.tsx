@@ -1,8 +1,8 @@
-
 import React, { useState, useMemo } from 'react';
 import type { Gender, ParentImage } from './types';
 import ImageUploader from './components/ImageUploader';
 import GenderSelector from './components/GenderSelector';
+import AgeSelector from './components/AgeSelector';
 import { SparklesIcon } from './components/icons';
 import { generateBabyImage } from './services/geminiService';
 
@@ -10,6 +10,7 @@ const App: React.FC = () => {
   const [parent1Image, setParent1Image] = useState<ParentImage | null>(null);
   const [parent2Image, setParent2Image] = useState<ParentImage | null>(null);
   const [gender, setGender] = useState<Gender | null>(null);
+  const [age, setAge] = useState<number>(1);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +25,7 @@ const App: React.FC = () => {
     setGeneratedImage(null);
 
     try {
-      const result = await generateBabyImage(parent1Image, parent2Image, gender);
+      const result = await generateBabyImage(parent1Image, parent2Image, gender, age);
       setGeneratedImage(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An unexpected error occurred.');
@@ -37,6 +38,7 @@ const App: React.FC = () => {
     setParent1Image(null);
     setParent2Image(null);
     setGender(null);
+    setAge(1);
     setGeneratedImage(null);
     setError(null);
     setIsLoading(false);
@@ -98,6 +100,7 @@ const App: React.FC = () => {
                 <ImageUploader id="parent2" label="Parent 2" image={parent2Image} onImageUpload={setParent2Image} />
               </div>
               <GenderSelector selectedGender={gender} onGenderChange={setGender} />
+              <AgeSelector selectedAge={age} onAgeChange={setAge} />
               <div className="text-center pt-4">
                 <button
                   onClick={handleSubmit}

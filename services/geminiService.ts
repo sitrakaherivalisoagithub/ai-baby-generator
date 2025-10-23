@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Modality, GenerateContentResponse } from "@google/genai";
 import type { ParentImage, Gender } from '../types';
 
@@ -12,11 +11,13 @@ const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || "YOUR_API_KEY_HERE" 
 export const generateBabyImage = async (
   parent1: ParentImage,
   parent2: ParentImage,
-  gender: Gender
+  gender: Gender,
+  age: number
 ): Promise<string> => {
   const model = ai.models;
 
-  const prompt = `Analyze the facial features of the two parents in the provided images. Creatively blend their features to generate a single, high-quality, photorealistic image of their potential child. The child should be a ${gender} and appear to be a baby or toddler (around 1 year old).`;
+  const ageText = age === 1 ? '1 year old' : `${age} years old`;
+  const prompt = `Analyze the facial features of the two parents in the provided images. Creatively blend their features to generate a single, high-quality, photorealistic image of their potential child. The child should be a ${gender} and appear to be around ${ageText}.`;
 
   try {
     const response: GenerateContentResponse = await model.generateContent({
